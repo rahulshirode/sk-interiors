@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Skinteriors</title>
+  <meta name="description" content="Kitchen, bedroom and living room design ideas from Skinteriors.">
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Skinteriors</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h1>Portfolio</h1>
+      <p>Sample illustrations. Select an image to enlarge it.</p>
+      <div class="filters" role="group" aria-label="Filter by room">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="kitchen" aria-pressed="false">Kitchen</button>
+        <button type="button" data-filter="bedroom" aria-pressed="false">Bedroom</button>
+        <button type="button" data-filter="living-room" aria-pressed="false">Living Room</button>
+      </div>
+      <div class="grid three">
+        <button class="photo" type="button" data-room="kitchen"><img src="images/kitchen-1.svg" width="1200" height="900" alt="Green kitchen with a window above the sink"></button>
+        <button class="photo" type="button" data-room="bedroom"><img src="images/bedroom-1.svg" width="1200" height="900" alt="Bedroom with an arched olive headboard"></button>
+        <button class="photo" type="button" data-room="living-room"><img src="images/living-room-1.svg" width="1200" height="900" alt="Living room with a green sofa"></button>
+        <button class="photo" type="button" data-room="kitchen"><img src="images/kitchen-2.svg" width="1200" height="900" alt="Cream kitchen with a wooden island"></button>
+        <button class="photo" type="button" data-room="bedroom"><img src="images/bedroom-2.svg" width="1200" height="900" alt="Bedroom with a wood panelled wall"></button>
+        <button class="photo" type="button" data-room="living-room"><img src="images/living-room-2.svg" width="1200" height="900" alt="Living room with a wooden TV unit"></button>
+      </div>
+      <dialog aria-label="Enlarged image">
+        <img src="images/kitchen-1.svg" alt="">
+        <form method="dialog"><button class="btn">Close</button></form>
+      </dialog>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sweety Khairnar Interiors, Pune</p>
+      <a data-instagram target="_blank" rel="noopener" hidden>Instagram</a>
+    </div>
+  </footer>
+  <a class="whatsapp" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+</body>
+</html>
