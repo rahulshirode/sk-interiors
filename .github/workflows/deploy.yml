@@ -1,0 +1,31 @@
+name: Deploy to S3
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write # lets GitHub request temporary AWS credentials
+  contents: read
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_SK_DEPLOY }}
+          aws-region: ap-south-1
+
+      - name: Upload the site
+        run: aws s3 sync site s3://sk-interiors-s3-bucket --delete
